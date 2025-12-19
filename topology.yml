@@ -1,0 +1,13 @@
+name: lab-2
+
+hosts:
+  - name: vm1
+    flavor: m1.small
+    base_box:
+      image: kali
+
+routers: []
+networks: []
+net_mappings: []
+router_mappings: []
+groups: []
