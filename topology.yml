@@ -1,13 +1,31 @@
-name: lab-2
+name: kali-testing-topology
 
 hosts:
-  - name: vm1
-    flavor: m1.small
-    base_box:
+  - name: image-test
+    base_box: 
       image: kali
+      mgmt_user: debian
+    flavor: standard.small
 
-routers: []
-networks: []
-net_mappings: []
-router_mappings: []
+routers:
+  - name: router
+    base_box:
+      image: debian-12-x86_64
+      mgmt_user: debian
+    flavor: standard.small
+
+networks:
+  - name: network
+    cidr: 10.0.0.0/24
+
+net_mappings:
+    - host: image-test
+      network: network
+      ip: 10.0.0.10
+
+router_mappings:
+    - router: router
+      network: network
+      ip: 10.0.0.1
+
 groups: []
